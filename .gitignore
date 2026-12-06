@@ -1,0 +1,4 @@
+*.bak
+*-probe*.js
+Thumbs.db
+desktop.ini

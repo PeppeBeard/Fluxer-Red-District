@@ -1,0 +1,1792 @@
+/* ============================================================
+   FLUXOR — RED DISTRICT Edition v0.1 Alpha (ARGUS HUD, true see-through)
+   Custom CSS theme for Fluxer (User Settings > Themes / Quick CSS)
+
+   Built to look like the ARGUS HUD board, not just share its colours:
+     - near-black void, solid panels (no see-through shell)
+     - panels framed in red: 1px red hairline + 3px red left rail
+     - tiny UPPERCASE letter-spaced red labels, "●" on headers
+     - outline buttons, never fat red fills
+     - active tab/item = red text + red underline/rail + glow
+     - Consolas everywhere
+   Dialect: red = active/primary, pink = ok/complete/numbers,
+            yellow = warning, purple = failure, green = online.
+
+   Selectors target Fluxer's real CSS-module classes, pinned with the
+   "___" hash suffix so "tooltip" can't also match "tooltips".
+   v4: Fluxer sets its own colour tokens on a theme class that outranks
+   a plain :root, so every token below is !important or it gets ignored.
+   v7: matched to ARGUS's own source (its "ACRYLIC TINT PASS"). Fluxer runs with Allow Transparency on, so
+   like ARGUS the page is see-through and the desktop shows behind
+   ARGUS's tints. v8: acrylic already darkens, so tints are halved and
+   no longer stack (only ONE layer per column paints).
+   ARGUS's FROST is Windows acrylic, set on the window, not CSS. Run
+   acrylic/fluxer-acrylic.ps1 (from the repo) to give Fluxer the same acrylic
+   ARGUS's apply_glass uses. Without it the desktop shows unblurred.
+   Popouts/menus are the only css blur (ARGUS #v2picker, 14px);
+   modals and tooltips stay solid.
+   Kill switch: your Fluxer keybind disables custom CSS instantly.
+   ============================================================ */
+
+:root,
+html,
+body,
+.theme-dark,
+.theme-coal,
+.theme-light,
+[class*="theme-dark"],
+[class*="theme-coal"] {
+    /* ===== ARGUS PALETTE ===== */
+    --argus-red: #FF003C !important;
+    --argus-pink: #FF2A6D !important;
+    --argus-yellow: #FCEE0C !important;
+    --argus-purple: #9D00FF !important;
+    --argus-green: #6DFF8C !important;
+    --argus-bg: #050608 !important;
+    --argus-panel: #090B11 !important;      /* rgba(8,10,16,.62) over #050608, flattened */
+    --argus-card: #0D0F15 !important;
+    --argus-border: rgba(255, 0, 60, 0.35) !important;
+    --argus-hair: rgba(255, 0, 60, 0.18) !important;
+    --argus-text: #F0CDD3 !important;
+    --argus-dim: #8A7A80 !important;
+    --argus-dim2: #7A7A8C !important;
+
+    /* ===== BACKGROUNDS — solid void, like the board ===== */
+    --background-primary: transparent !important;
+    --background-secondary: transparent !important;
+    --background-secondary-lighter: transparent !important;
+    --background-secondary-alt: transparent !important;
+    --background-tertiary: transparent !important;
+    --background-channel-header: transparent !important;
+    --guild-list-foreground: #0D0F15 !important;
+    --background-header-secondary: transparent !important;
+    --background-header-primary: transparent !important;
+    --background-header-primary-hover: #12141C !important;
+    --background-textarea: rgba(5, 6, 8, 0.35) !important;
+
+    /* ===== TEXT ===== */
+    --text-primary: #F0CDD3 !important;
+    --text-primary-muted: #D6CDD0 !important;
+    --text-secondary: #8A7A80 !important;
+    --text-chat: #F0CDD3 !important;
+    --text-chat-muted: #8A7A80 !important;
+    --text-tertiary: #8A7A80 !important;
+    --text-tertiary-secondary: #7A7A8C !important;
+    --text-tertiary-muted: #7A7A8C !important;
+
+    /* ===== PANELS / CONTROLS ===== */
+    --panel-control-bg: #07080C !important;
+    --panel-control-border: rgba(255, 0, 60, 0.35) !important;
+    --panel-control-divider: rgba(255, 0, 60, 0.18) !important;
+    --panel-control-highlight: rgba(255, 0, 60, 0.10) !important;
+    --background-modifier-hover: rgba(255, 0, 60, 0.06) !important;
+    --background-modifier-selected: rgba(255, 0, 60, 0.10) !important;
+    --background-modifier-accent: rgba(255, 0, 60, 0.18) !important;
+    --background-modifier-accent-focus: rgba(255, 0, 60, 0.35) !important;
+    --control-button-normal-bg: transparent !important;
+    --control-button-hover-bg: rgba(255, 0, 60, 0.08) !important;
+    --control-button-active-bg: rgba(255, 0, 60, 0.15) !important;
+    --control-button-danger-text: #FF2A6D !important;
+    --control-button-danger-hover-bg: rgba(255, 42, 109, 0.15) !important;
+
+    /* ===== BRAND ===== */
+    --brand-primary: #FF003C !important;
+    --brand-secondary: #FF2A6D !important;
+    --brand-primary-light: #FF4C6D !important;
+    --brand-primary-fill: rgba(255, 0, 60, 0.10) !important;
+    --text-on-brand-primary: #050608 !important;
+    --text-link: #FF2A6D !important;
+
+    /* ===== STATUS ===== */
+    --status-online: #6DFF8C !important;
+    --status-idle: #FCEE0C !important;
+    --status-dnd: #FF003C !important;
+    --status-offline: #555555 !important;
+    --status-danger: #FF2A6D !important;
+    --text-warning: #FCEE0C !important;
+    --text-feedback-positive: #6DFF8C !important;
+    --text-selection: rgba(255, 0, 60, 0.35) !important;
+
+    /* ===== MENTIONS / MARKUP ===== */
+    --markup-mention-border: rgba(255, 0, 60, 0.35) !important;
+    --markup-everyone-text: #FF2A6D !important;
+    --markup-everyone-fill: rgba(255, 42, 109, 0.15) !important;
+    --markup-everyone-border: rgba(255, 42, 109, 0.40) !important;
+    --markup-here-text: #FCEE0C !important;
+    --markup-here-fill: rgba(252, 238, 12, 0.12) !important;
+    --markup-here-border: rgba(252, 238, 12, 0.35) !important;
+    --text-code: #FF9EA8 !important;
+
+    /* ===== BUTTONS — ARGUS .hbtn: outline, faint red wash ===== */
+    --button-primary-fill: rgba(255, 0, 60, 0.08) !important;
+    --button-primary-active-fill: rgba(255, 0, 60, 0.25) !important;
+    --button-primary-text: #FF003C !important;
+    --button-secondary-fill: transparent !important;
+    --button-secondary-active-fill: rgba(240, 205, 211, 0.08) !important;
+    --button-secondary-text: #F0CDD3 !important;
+    --button-danger-fill: rgba(157, 0, 255, 0.10) !important;
+    --button-danger-active-fill: rgba(157, 0, 255, 0.25) !important;
+    --button-danger-text: #C78BFF !important;
+    --button-danger-outline-border: 1px solid #9D00FF !important;
+    --button-danger-outline-text: #C78BFF !important;
+    --button-danger-outline-active-fill: rgba(157, 0, 255, 0.20) !important;
+    --button-ghost-text: #F0CDD3 !important;
+    --button-inverted-fill: #F0CDD3 !important;
+    --button-inverted-text: #050608 !important;
+    --button-outline-border: 1px solid rgba(240, 205, 211, 0.35) !important;
+    --button-outline-text: #F0CDD3 !important;
+    --button-outline-active-fill: rgba(240, 205, 211, 0.08) !important;
+    --button-outline-active-border: 1px solid #F0CDD3 !important;
+
+    /* ===== CODE / BORDERS / SHADOWS ===== */
+    --bg-code: #0D0F15 !important;
+    --bg-code-block: #050608 !important;
+    --border-color: rgba(255, 0, 60, 0.18) !important;
+    --border-color-hover: rgba(255, 0, 60, 0.35) !important;
+    --border-color-focus: #FF003C !important;
+    --accent-purple: #9D00FF !important;
+    --alert-note-color: #FF003C !important;
+    --alert-tip-color: #6DFF8C !important;
+    --alert-important-color: #9D00FF !important;
+    --alert-warning-color: #FCEE0C !important;
+    --alert-caution-color: #FF2A6D !important;
+    --shadow-sm: 0 1px 2px #00000066 !important;
+    --shadow-md: 0 2px 6px #00000088 !important;
+    --shadow-lg: 0 6px 24px rgba(0, 0, 0, 0.6) !important;
+    --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 0, 60, 0.15) !important;
+    --spoiler-overlay-color: #05060833 !important;
+    --spoiler-overlay-hover-color: #0506084D !important;
+    --scrollbar-thumb-bg: rgba(255, 42, 109, 0.45) !important;
+    --scrollbar-thumb-bg-hover: #FF003C !important;
+    --focus-primary: #FF003C !important;
+}
+
+@keyframes argusFlick { 0%, 93%, 97%, 100% { opacity: 1; } 95% { opacity: .55; } }
+
+/* ===== TYPEFACE — Consolas, like the board =====
+   Emoji fonts stay in the fallback chain; SVG icons untouched. */
+html,
+body,
+body *:not(svg):not(svg *) {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace,
+        "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji" !important;
+}
+/* ===== THE VOID — ARGUS "ACRYLIC TINT PASS", value for value.
+   html is see-through so the desktop (acrylic-blurred, if
+   fluxer-acrylic.ps1 ran) shows behind two glows + a dark tint. ===== */
+html {
+    background: transparent !important;
+}
+body {
+    background:
+        radial-gradient(ellipse 90% 55% at 18% -8%, rgba(255, 0, 60, 0.16), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 88% 108%, rgba(255, 42, 109, 0.12), transparent 50%),
+        linear-gradient(160deg, rgba(5, 6, 8, 0.02) 0%, rgba(14, 4, 10, 0.04) 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* Layout shells go see-through so the desktop reaches the panels. */
+[class*="AppLayout.module__appLayout___"],
+[class*="GuildsLayout.module__guildsLayoutContainer___"],
+[class*="GuildsLayout.module__contentContainer___"],
+[class*="GuildsLayout.module__contentInner___"],
+[class*="GuildLayout.module__guildLayoutContainer___"],
+[class*="GuildLayout.module__guildLayoutContent___"],
+[class*="GuildLayout.module__guildMainContent___"],
+[class*="ChannelLayout.module__channelLayoutContainer___"],
+[class*="ChannelListContent.module__channelListScrollerWrapper___"],
+[class*="ChannelListContent.module__channelListScroller___"],
+[class*="ChannelListContent.module__navigationContainer___"],
+[class*="MemberListContainer.module__memberListScroller___"],
+[class*="ChannelChatLayout.module__messagesArea___"] {
+    background: transparent !important;
+}
+
+/* ============================================================
+   PANELS — every column is an ARGUS .tile:
+   ARGUS .tile: rgba(8,10,16,.34) over the desktop, red hairline, 3px red left
+   rail, a 1px top highlight and a drop shadow for depth
+   ============================================================ */
+
+/* Server rail: bare void, red hairline on its right edge */
+/* ONE tint on the full-height nav only. The scroller and list inside it
+   used to be tinted too, so three layers stacked where the servers are and
+   two below them: that was the hard cut under the last server. */
+[class*="GuildsLayout.module__guildListScrollerWrapper___"] {
+    background: rgba(5, 6, 8, 0.18) !important;   /* rail */
+}
+[class*="GuildsLayout.module__guildListContent___"],
+[class*="GuildsLayout.module__guildListScrollContainer___"] {
+    background: transparent !important;
+}
+[class*="GuildsLayout.module__guildListScrollerWrapper___"] {
+    border-right: 1px solid rgba(255, 0, 60, 0.25);
+}
+/* selected-server pill = red with glow */
+[class*="GuildsLayout.module__guildIndicatorBar___"] {
+    background: #FF003C !important;
+    box-shadow: 0 0 6px #FF003C;
+}
+[class*="GuildsLayout.module__guildIcon___"] {
+    border-radius: 2px !important;
+}
+[class*="GuildsLayout.module__guildIconSelected___"] {
+    outline: 1px solid #FF003C;
+    box-shadow: 0 0 8px rgba(255, 0, 60, 0.45);
+}
+[class*="GuildsLayout.module__guildDivider___"] {
+    background: rgba(255, 0, 60, 0.25) !important;
+}
+
+/* Channel sidebar: the left tile */
+[class*="GuildNavbar.module__guildNavbarContainer___"] {
+    background: rgba(8, 10, 16, 0.10) !important;   /* ARGUS .tile, toned for acrylic */
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Member list: the right tile */
+[class*="MemberListContainer.module__memberListContainer___"] {
+    background: transparent !important;   /* tint lives on the side-panel slot, see MEMBER COLUMN FLASH */
+    border-left: 1px solid rgba(255, 0, 60, 0.35) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Chat column = ARGUS #dock: darker glass so the log reads */
+[class*="ChannelChatLayout.module__container___"] {
+    background: rgba(5, 6, 8, 0.10) !important;
+}
+[class*="ChannelChatLayout.module__textareaArea___"] {
+    background: transparent !important;
+}
+
+/* ============================================================
+   HEADERS — ARGUS tile-head: "● NAME" in red, spaced caps
+   ============================================================ */
+
+[class*="GuildHeader.module__headerContainer___"],
+[class*="ChannelHeader.module__headerWrapper___"] {
+    background: rgba(5, 6, 8, 0.42) !important;   /* header bar: darker by request */
+    border-bottom: 1px solid rgba(255, 0, 60, 0.35) !important;
+    box-shadow: none !important;
+}
+[class*="GuildHeader.module__guildName___"],
+[class*="ChannelHeader.module__channelName___"] {
+    color: #FF003C !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.45);
+    animation: argusFlick 9s infinite;
+}
+[class*="GuildHeader.module__guildName___"]::before {
+    content: "● ";
+    font-size: 9px;
+    vertical-align: 1px;
+}
+[class*="ChannelHeader.module__topicButton___"],
+[class*="ChannelHeader.module__topicContainer___"] {
+    color: #8A7A80 !important;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+/* topic divider: Fluxer's own dot, recoloured. No fill/border/radius, or it
+   turns into a little box around the dot */
+[class*="ChannelHeader.module__topicDivider___"],
+[class*="ChannelHeader.module__topicDivider___"] * {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
+[class*="ChannelHeader.module__iconButton___"]:hover {
+    color: #FF003C !important;
+    filter: drop-shadow(0 0 4px rgba(255, 0, 60, 0.6));
+}
+[class*="ChannelHeader.module__iconButtonSelected___"] {
+    color: #FF003C !important;
+}
+
+/* ============================================================
+   CHANNEL LIST
+   ============================================================ */
+
+/* Category = ARGUS section label: "▌ SYSTEM ────" */
+[class*="ChannelItem.module__categoryName___"] {
+    color: #FF003C !important;
+    font-size: 9px !important;
+    font-weight: normal !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase;
+}
+[class*="ChannelItem.module__categoryContainer___"] {
+    border-left: 2px solid #FF003C;
+    border-bottom: 1px solid rgba(255, 0, 60, 0.15);
+    padding-left: 4px;
+    margin-top: 6px;
+}
+[class*="ChannelItem.module__categoryIcon___"] {
+    color: rgba(255, 0, 60, 0.6) !important;
+}
+
+/* Channels: dim until touched */
+[class*="ChannelItem.module__channelName___"] {
+    color: #8A7A80 !important;
+    letter-spacing: 0.5px;
+}
+[class*="ChannelItem.module__channelItemIcon___"] {
+    color: #7A7A8C !important;
+}
+[class*="ChannelItem.module__channelItemHoverable___"]:hover [class*="ChannelItem.module__channelName___"],
+[class*="ChannelItem.module__channelItemCoreHovered___"] [class*="ChannelItem.module__channelName___"] {
+    color: #F0CDD3 !important;
+}
+[class*="ChannelItem.module__channelItemHighlight___"] [class*="ChannelItem.module__channelName___"] {
+    color: #F0CDD3 !important;
+    font-weight: bold;
+}
+
+/* Selected channel = ARGUS .td-tab.on: red text, red frame, red wash */
+[class*="ChannelItemSurface.module__channelItemSurfaceSelected___"] {
+    background: rgba(255, 0, 60, 0.10) !important;
+    box-shadow: inset 2px 0 0 #FF003C, inset 0 0 0 1px rgba(255, 0, 60, 0.35) !important;
+    border-radius: 1px !important;
+}
+[class*="ChannelItem.module__channelItemSelected___"] [class*="ChannelItem.module__channelName___"],
+[class*="ChannelItem.module__channelItemCoreSelected___"] [class*="ChannelItem.module__channelName___"] {
+    color: #FF003C !important;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.5);
+}
+[class*="ChannelItem.module__channelItemIconSelected___"] {
+    color: #FF003C !important;
+}
+[class*="ChannelItem.module__unreadIndicator___"] {
+    background: #F0CDD3 !important;
+    box-shadow: 0 0 4px #F0CDD3;
+}
+
+/* ============================================================
+   MEMBER LIST
+   ============================================================ */
+[class*="ChannelMembers.module__groupHeader___"],
+[class*="ChannelMembers.module__groupHeaderLabel___"] {
+    color: #FF003C !important;
+    font-size: 9px !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 0, 60, 0.15);
+    padding-bottom: 2px;
+}
+[class*="ChannelMembers.module__groupHeaderCount___"] {
+    color: #8A7A80 !important;
+}
+[class*="MemberListItem.module__button___"] {
+    border-radius: 1px !important;
+}
+[class*="MemberListItem.module__button___"]:hover {
+    background: rgba(255, 0, 60, 0.06) !important;
+}
+[class*="MemberListItem.module__buttonOffline___"] {
+    opacity: 0.45;
+}
+[class*="MemberListItem.module__memberCustomStatus___"] {
+    color: #7A7A8C !important;
+    font-size: 10px;
+}
+
+/* ============================================================
+   USER AREA (bottom-left)
+   ============================================================ */
+[class*="UserArea.module__userAreaContainer___"] {
+    background: rgba(5, 6, 8, 0.20) !important;
+    border-top: 1px solid rgba(255, 0, 60, 0.25);
+}
+[class*="UserArea.module__userName___"] {
+    color: #F0CDD3 !important;
+    letter-spacing: 0;
+}
+[class*="UserArea.module__userStatus___"],
+[class*="UserArea.module__userStatusLabel___"],
+[class*="UserArea.module__userCustomStatus___"] {
+    color: #8A7A80 !important;
+    font-size: 10px;
+}
+[class*="UserArea.module__controlButton___"]:hover {
+    color: #FF003C !important;
+    background: rgba(255, 0, 60, 0.08) !important;
+}
+
+/* ============================================================
+   MESSAGES — flat terminal log, not bubbles
+   ============================================================ */
+/* Each message = ARGUS data card (board_resize .card / temp tiles):
+   darker than the glass behind it, red hairline, 2px corners. */
+[class*="Message.module__message___"]:not([class*="Message.module__messagePreview___"]) {
+    background: rgba(6, 5, 9, 0.50) !important;
+    border: 1px solid rgba(255, 0, 60, 0.22) !important;
+    border-left: 2px solid rgba(255, 0, 60, 0.35) !important;
+    border-radius: 2px !important;
+    margin: 5px 14px 5px 10px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+/* follow-ups from the same person hug the card above */
+[class*="Message.module__messageGrouped___"]:not([class*="Message.module__messagePreview___"]) {
+    margin-top: -4px !important;
+    border-top-color: rgba(255, 0, 60, 0.08) !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+[class*="Message.module__message___"]:hover,
+[class*="Message.module__messageHovered___"] {
+    background: rgba(14, 3, 8, 0.82) !important;
+    border-left-color: #FF003C !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 10px rgba(255, 0, 60, 0.18);
+}
+[class*="Message.module__messageUsername___"],
+[class*="Message.module__messageAuthorName___"] {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+[class*="Message.module__messageTimestamp___"],
+[class*="Message.module__editedLabel___"] {
+    color: #7A7A8C !important;
+    font-size: 9px !important;
+    letter-spacing: 1px;
+}
+/* mentioned = ARGUS alert hero: red rail + red wash */
+[class*="Message.module__messageMentioned___"] {
+    background: linear-gradient(rgba(255, 0, 60, 0.10), rgba(255, 0, 60, 0.10)), rgba(6, 5, 9, 0.80) !important;
+    border-left: 3px solid #FF003C !important;
+    box-shadow: inset 0 0 10px rgba(255, 0, 60, 0.12);
+}
+[class*="Message.module__messageHighlight___"] {
+    background: linear-gradient(rgba(252, 238, 12, 0.06), rgba(252, 238, 12, 0.06)), rgba(6, 5, 9, 0.80) !important;
+    border-left: 3px solid #FCEE0C !important;
+}
+[class*="Message.module__messageFailed___"] {
+    border-left: 3px solid #9D00FF !important;
+}
+[class*="Message.module__systemMessageContent___"] {
+    color: #8A7A80;
+    font-style: italic;
+}
+[class*="Message.module__repliedMessage___"] {
+    color: #8A7A80;
+}
+
+/* Unread divider: red rule, red tag */
+[class*="ChannelDivider.module__unreadLine___"] {
+    background: #FF003C !important;
+    box-shadow: 0 0 6px rgba(255, 0, 60, 0.6);
+}
+[class*="ChannelDivider.module__unreadBadge___"] {
+    background: #FF003C !important;
+    color: #050608 !important;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border-radius: 1px;
+}
+[class*="ChannelDivider.module__container___"] {
+    color: #8A7A80;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   MARKUP — code, quotes, mentions, embeds
+   ============================================================ */
+[class*="Markup.module__codeContainer___"],
+pre {
+    background: #050608 !important;
+    border: 1px solid rgba(255, 0, 60, 0.22) !important;
+    border-left: 2px solid #FF2A6D !important;
+    border-radius: 2px !important;
+}
+code {
+    border-radius: 1px !important;
+}
+[class*="Markup.module__blockquoteDivider___"] {
+    background: #FF003C !important;
+}
+[class*="Markup.module__mention___"] {
+    border-radius: 1px !important;
+    background: rgba(255, 0, 60, 0.12) !important;
+    color: #FF2A6D !important;
+}
+[class*="Markup.module__mention___"]:hover {
+    background: rgba(255, 0, 60, 0.25) !important;
+    color: #FFFFFF !important;
+}
+[class*="Markup.module__link___"] {
+    color: #FF2A6D !important;
+}
+[class*="Markup.module__table___"],
+[class*="Markup.module__tableCell___"],
+[class*="Markup.module__tableHeader___"] {
+    border-color: rgba(255, 0, 60, 0.22) !important;
+}
+[class*="Markup.module__tableHeader___"] {
+    color: #FF003C;
+    letter-spacing: 1px;
+}
+
+/* Embeds = ARGUS cards */
+[class*="ChannelEmbed.module__embed___"] {
+    background: #0D0F15 !important;
+    border: 1px solid rgba(255, 0, 60, 0.22);
+    border-radius: 2px !important;
+}
+[class*="ChannelEmbed.module__embedTitle___"] {
+    color: #FF2A6D !important;
+}
+[class*="ChannelEmbed.module__embedFieldName___"],
+[class*="ChannelEmbed.module__embedProvider___"],
+[class*="ChannelEmbed.module__embedFooterText___"] {
+    color: #8A7A80 !important;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   COMPOSER — ARGUS input: dark, thin red frame, red on focus
+   ============================================================ */
+[class*="InputWrapper.module__box___"] {
+    background: rgba(5, 6, 8, 0.35) !important;
+    border: 1px solid rgba(255, 0, 60, 0.22) !important;
+    border-radius: 2px !important;
+}
+[class*="InputWrapper.module__box___"]:focus-within {
+    border-color: rgba(255, 0, 60, 0.55) !important;
+    box-shadow: 0 0 8px rgba(255, 0, 60, 0.15);
+}
+[class*="TextareaInput.module__divider___"],
+[class*="InputWrapper.module__separator___"] {
+    background: rgba(255, 0, 60, 0.18) !important;
+}
+::placeholder {
+    color: #7A7A8C !important;
+    letter-spacing: 0.5px;
+}
+
+/* Generic inputs in settings & modals */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input:not([type]),
+textarea,
+select {
+    background-color: #07080C;
+    color: #F0CDD3;
+    border-color: rgba(255, 0, 60, 0.22);
+    border-radius: 2px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: rgba(255, 0, 60, 0.55) !important;
+    outline: none;
+}
+
+/* ============================================================
+   BUTTONS — ARGUS .hbtn: outline, spaced caps, glow on hover
+   ============================================================ */
+[class*="Button.module__button___"] {
+    border-radius: 2px !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 11px !important;
+}
+/* Fluxer paints primary buttons with --brand-primary (solid red) while
+   the label used --button-primary-text (red) = invisible. Force ARGUS
+   .hbtn: faint red wash, red frame, readable label. */
+[class*="Button.module__primary___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.55) !important;
+    color: #FF4C6D !important;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.45);
+}
+[class*="Button.module__primary___"] *,
+[class*="Button.module__danger___"] *,
+[class*="Button.module__secondary___"] * {
+    color: inherit !important;
+}
+[class*="Button.module__primary___"]:hover {
+    color: #FFFFFF !important;
+    background: rgba(255, 0, 60, 0.25) !important;
+    box-shadow: 0 0 8px rgba(255, 0, 60, 0.35);
+}
+[class*="Button.module__secondary___"] {
+    border: 1px solid rgba(240, 205, 211, 0.35) !important;
+}
+[class*="Button.module__secondary___"]:hover {
+    border-color: #F0CDD3 !important;
+    box-shadow: 0 0 6px rgba(240, 205, 211, 0.3);
+}
+[class*="Button.module__danger___"] {
+    background: rgba(157, 0, 255, 0.12) !important;
+    color: #C78BFF !important;
+    border: 1px solid #9D00FF !important;
+}
+[class*="Button.module__danger___"]:hover {
+    box-shadow: 0 0 8px rgba(157, 0, 255, 0.4);
+}
+
+/* ============================================================
+   TABS — ARGUS rail tabs: dim, bold caps; active = red underline
+   ============================================================ */
+[class*="Tabs.module__tab___"] {
+    color: #8A7A80 !important;
+    font-size: 10px !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    background: none !important;
+}
+[class*="Tabs.module__tab___"]:hover {
+    color: #F0CDD3 !important;
+}
+[class*="Tabs.module__selected___"] {
+    color: #FF003C !important;
+    border-bottom-color: #FF003C !important;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.5);
+}
+
+/* ============================================================
+   SETTINGS — sidebar as a tile, items as dock tabs
+   ============================================================ */
+[class*="SettingsModalLayout.module__desktopSidebar___"] {
+    background: #050608 !important;
+    border-right: 1px solid rgba(255, 0, 60, 0.25);
+}
+[class*="SettingsModalLayout.module__desktopContent___"],
+[class*="SettingsModalLayout.module__desktopContentCard___"] {
+    background: #090B11 !important;
+}
+[class*="SettingsModalLayout.module__sidebarCategoryTitle___"],
+[class*="SettingsSection.module__sectionTitle___"],
+[class*="SettingsSection.module__subsectionTitle___"] {
+    color: #FF003C !important;
+    font-size: 10px !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase;
+}
+[class*="SettingsSection.module__sectionTitle___"] {
+    border-bottom: 1px solid rgba(255, 0, 60, 0.15);
+    padding-bottom: 3px;
+}
+[class*="SettingsModalLayout.module__sidebarItem___"] {
+    color: #8A7A80 !important;
+    border: 1px solid transparent;
+    border-radius: 1px !important;
+    letter-spacing: 1px;
+}
+[class*="SettingsModalLayout.module__sidebarItem___"]:hover {
+    color: #F0CDD3 !important;
+    background: rgba(255, 0, 60, 0.05) !important;
+}
+[class*="SettingsModalLayout.module__sidebarItemSelected___"] {
+    color: #FF003C !important;
+    background: rgba(255, 0, 60, 0.10) !important;
+    border-color: rgba(255, 0, 60, 0.35);
+    box-shadow: inset 2px 0 0 #FF003C;
+}
+[class*="SettingsModalLayout.module__sidebarItemDanger___"] {
+    color: #C78BFF !important;
+}
+[class*="SettingsSection.module__sectionDescription___"],
+[class*="SettingsSection.module__subsectionDescription___"] {
+    color: #8A7A80 !important;
+}
+
+/* ============================================================
+   FROSTED OVERLAYS — ONLY small floating menus and popouts.
+   ARGUS #v2picker: glass + red hairline + 3px red rail + glow.
+   Modals and tooltips are solid: big blur = "censored", tiny blur
+   = pointless.
+   ============================================================ */
+[class^="Modal.module__surface___"],
+[class*=" Modal.module__surface___"] {
+    background-color: #090B11 !important;
+    border: 1px solid rgba(255, 0, 60, 0.35);
+    border-left: 3px solid #FF003C;
+    border-radius: 2px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 0, 60, 0.15);
+}
+[class^="ContextMenu.module__contextMenu___"],
+[class*=" ContextMenu.module__contextMenu___"],
+[class^="ContextMenu.module__submenuPopover___"],
+[class*=" ContextMenu.module__submenuPopover___"],
+[class^="ChannelPinsPopout.module__container___"],
+[class*=" ChannelPinsPopout.module__container___"],
+[class^="ExpressionPickerPopout.module__container___"],
+[class*=" ExpressionPickerPopout.module__container___"] {
+    background-color: rgba(8, 10, 16, 0.92) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 0, 60, 0.35);
+    border-left: 3px solid #FF003C;
+    border-radius: 2px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 0, 60, 0.15);
+}
+
+/* Context menu rows = ARGUS .td-menu rows */
+[class*="ContextMenu.module__item___"] {
+    border-radius: 1px !important;
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+[class*="ContextMenu.module__item___"]:hover,
+[class*="ContextMenu.module__item___"][data-highlighted] {
+    background: rgba(255, 0, 60, 0.15) !important;
+    color: #FFFFFF !important;
+}
+[class*="ContextMenu.module__danger___"] {
+    color: #FF2A6D !important;
+}
+[class*="ContextMenu.module__separator___"] {
+    background: rgba(255, 0, 60, 0.18) !important;
+}
+[class*="ContextMenu.module__groupLabel___"] {
+    color: #FF003C !important;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Modal header/footer chrome */
+[class*="Modal.module__header___"] {
+    border-bottom: 1px solid rgba(255, 0, 60, 0.18);
+}
+[class*="Modal.module__headerText___"] {
+    color: #FF003C !important;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+[class*="Modal.module__footer___"] {
+    background: transparent !important;
+    border-top: 1px solid rgba(255, 0, 60, 0.18);
+}
+
+/* Tooltips: solid, slim, no rail on tiny labels */
+[class^="Tooltip.module__tooltip___"],
+[class*=" Tooltip.module__tooltip___"],
+[class^="Tooltip.module__hoverFloatingTooltipSurface___"],
+[class*=" Tooltip.module__hoverFloatingTooltipSurface___"] {
+    background-color: #090B11 !important;
+    border: 1px solid rgba(255, 0, 60, 0.35);
+    border-radius: 2px !important;
+    color: #F0CDD3;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+[class^="Tooltip.module__tooltipPointerBg___"],
+[class*=" Tooltip.module__tooltipPointerBg___"] {
+    background-color: #090B11 !important;
+}
+
+/* ============================================================
+   TOGGLES / CHECKBOXES / SLIDERS — ON vs OFF readable at a glance
+   OFF = dark track, grey thumb. ON = red track, bright thumb, glow.
+   ============================================================ */
+[class*="FormSwitch.module__switchRoot___"],
+[role="switch"] {
+    background-color: #14161E !important;
+    border: 1px solid rgba(240, 205, 211, 0.30) !important;
+    box-shadow: none !important;
+}
+[class*="FormSwitch.module__switchThumb___"],
+[role="switch"] > * {
+    background-color: #7A7A8C !important;
+    box-shadow: none !important;
+}
+[class*="FormSwitch.module__switchRoot___"][aria-checked="true"],
+[class*="FormSwitch.module__switchRoot___"][data-state="checked"],
+[class*="FormSwitch.module__switchRoot___"][data-checked],
+[role="switch"][aria-checked="true"] {
+    background-color: rgba(255, 0, 60, 0.30) !important;
+    border-color: #FF003C !important;
+    box-shadow: 0 0 8px rgba(255, 0, 60, 0.45) !important;
+}
+[class*="FormSwitch.module__switchRoot___"][aria-checked="true"] [class*="FormSwitch.module__switchThumb___"],
+[class*="FormSwitch.module__switchRoot___"][data-state="checked"] [class*="FormSwitch.module__switchThumb___"],
+[class*="FormSwitch.module__switchThumb___"][data-state="checked"],
+[class*="FormSwitch.module__switchThumb___"][data-checked],
+[role="switch"][aria-checked="true"] > * {
+    background-color: #F0CDD3 !important;
+    box-shadow: 0 0 6px #FF2A6D !important;
+}
+[class*="FormSwitch.module__iconChecked___"] { color: #FF003C !important; }
+[class*="FormSwitch.module__iconUnchecked___"] { color: #14161E !important; }
+
+[class*="Checkbox.module__box___"],
+[class*="ContextMenu.module__checkboxIndicator___"] {
+    background-color: #14161E !important;
+    border: 1px solid rgba(240, 205, 211, 0.35) !important;
+    border-radius: 1px !important;
+}
+[class*="Checkbox.module__checked___"] [class*="Checkbox.module__box___"],
+[class*="Checkbox.module__box___"][class*="Checkbox.module__checked___"],
+[class*="ContextMenu.module__checkboxChecked___"] [class*="ContextMenu.module__checkboxIndicator___"],
+[class*="Checkbox.module__menuChecked___"] {
+    background-color: #FF003C !important;
+    border-color: #FF003C !important;
+    box-shadow: 0 0 6px rgba(255, 0, 60, 0.5) !important;
+}
+[class*="Checkbox.module__checkIcon___"] { color: #050608 !important; }
+
+/* Sliders: ARGUS .bar — dark track, segmented pink fill */
+[class*="Slider.module__track___"] {
+    background-color: rgba(255, 0, 60, 0.07) !important;
+    border: 1px solid rgba(240, 205, 211, 0.15);
+    border-radius: 1px !important;
+}
+[class*="Slider.module__barFill___"] {
+    background: repeating-linear-gradient(90deg, #FF2A6D 0 5px, rgba(255, 42, 109, 0.45) 5px 7px) !important;
+    box-shadow: 0 0 6px rgba(255, 42, 109, 0.5);
+    border-radius: 1px !important;
+}
+[class*="Slider.module__grabber___"] {
+    background-color: #F0CDD3 !important;
+    border: 2px solid #FF003C !important;
+    border-radius: 1px !important;
+    box-shadow: 0 0 6px #FF2A6D !important;
+}
+
+/* ============================================================
+   SCROLLBAR — thin pink thumb with glow, faint red track
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 42, 109, 0.45);
+    border-radius: 1px;
+    box-shadow: 0 0 5px rgba(255, 42, 109, 0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #FF003C;
+    box-shadow: 0 0 8px #FF003C;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 0, 60, 0.05);
+    border-left: 1px solid rgba(255, 0, 60, 0.15);
+}
+::-webkit-scrollbar-corner {
+    background: rgba(255, 0, 60, 0.05);
+}
+
+::selection {
+    background: rgba(255, 0, 60, 0.35);
+    color: #FFFFFF;
+}
+
+/* ============================================================
+   SYNTAX HIGHLIGHTING (hljs) — Red District dialect
+   ============================================================ */
+.hljs { color: #FF9EA8; background: #050608; }
+.hljs-doctag, .hljs-keyword, .hljs-meta .hljs-keyword, .hljs-template-tag,
+.hljs-template-variable, .hljs-type, .hljs-variable.language_ { color: #FF003C; }
+.hljs-title, .hljs-title.class_, .hljs-title.class_.inherited__,
+.hljs-title.function_ { color: #C78BFF; }
+.hljs-attr, .hljs-attribute, .hljs-literal, .hljs-meta, .hljs-number,
+.hljs-operator, .hljs-variable, .hljs-selector-attr, .hljs-selector-class,
+.hljs-selector-id { color: #FF2A6D; }
+.hljs-regexp, .hljs-string, .hljs-meta .hljs-string { color: #FCEE0C; }
+.hljs-built_in, .hljs-symbol { color: #FF9E0C; }
+.hljs-comment, .hljs-code, .hljs-formula { color: #7A7A8C; font-style: italic; }
+.hljs-name, .hljs-quote, .hljs-selector-tag, .hljs-selector-pseudo { color: #6DFF8C; }
+.hljs-subst, .hljs-emphasis { color: #F0CDD3; }
+.hljs-section { color: #FF2A6D; }
+.hljs-bullet { color: #FCEE0C; }
+.hljs-strong { color: #FFFFFF; }
+.hljs-addition { color: #6DFF8C; background-color: rgba(109, 255, 140, 0.15); }
+.hljs-deletion { color: #FF003C; background-color: rgba(255, 0, 60, 0.15); }
+
+/* ============================================================
+   NEW-MESSAGES / JUMP BARS — ARGUS .hbtn strip, not a red slab
+   ============================================================ */
+[class*="ChannelMessages.module__newMessagesBar___"],
+[class*="ChannelMessages.module__newMessagesBarBanner___"],
+[class*="ChannelMessages.module__jumpToPresentBar___"] {
+    background: rgba(8, 10, 16, 0.92) !important;
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px !important;
+    color: #FF003C !important;
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.25);
+}
+[class*="ChannelMessages.module__newMessagesBarText___"],
+[class*="ChannelMessages.module__newMessagesBarBannerText___"],
+[class*="ChannelMessages.module__newMessagesBarAction___"],
+[class*="ChannelMessages.module__newMessagesBarBannerAction___"] {
+    color: #FF003C !important;
+    font-size: 10px !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ANTI-FLICKER — the ARGUS 0.1.1 lesson: no backdrop-filter INSIDE a
+   panel. The window's acrylic already blurs; any blur layer Fluxer
+   puts on the columns gets rebuilt on every presence/typing update
+   and the whole column flashes. Popout menus keep theirs. */
+[class*="MemberListContainer.module__memberListContainer___"],
+[class*="MemberListContainer.module__memberListContainer___"] *,
+[class*="GuildNavbar.module__guildNavbarContainer___"],
+[class*="GuildNavbar.module__guildNavbarContainer___"] *,
+[class*="ChannelChatLayout.module__container___"],
+[class*="ChannelChatLayout.module__container___"] *,
+[class*="ChannelHeader.module__headerWrapper___"],
+[class*="ChannelHeader.module__headerWrapper___"] *,
+[class*="GuildHeader.module__headerContainer___"],
+[class*="GuildHeader.module__headerContainer___"] *,
+[class*="GuildsLayout.module__guildListScrollerWrapper___"],
+[class*="GuildsLayout.module__guildListScrollerWrapper___"] * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+[class*="MemberListItem.module__button___"] {
+    transition: none !important;
+}
+
+/* ============================================================
+   FLOATING LAYERS GET SOLID SURFACES BACK
+   The app's surface tokens are see-through (for the acrylic), but
+   popouts, profile cards and modals live in portal layers: there they
+   must be solid or the panels behind show through (the red rail
+   cutting across your profile card). Variables only, so the
+   full-screen layer itself still paints nothing.
+   ============================================================ */
+[class^="PopoverPopout.module__popouts___"],
+[class*=" PopoverPopout.module__popouts___"],
+[class^="PopoverPopout.module__popout___"],
+[class*=" PopoverPopout.module__popout___"],
+[class^="UserProfilePopout.module__profilePopoutCard___"],
+[class*=" UserProfilePopout.module__profilePopoutCard___"],
+[class^="ProfileCardLayout.module__profileCard___"],
+[class*=" ProfileCardLayout.module__profileCard___"],
+[class^="UserAreaPopout.module__container___"],
+[class*=" UserAreaPopout.module__container___"],
+[class^="GuildHeaderPopout.module__container___"],
+[class*=" GuildHeaderPopout.module__container___"],
+[class^="MentionEveryonePopout.module__container___"],
+[class*=" MentionEveryonePopout.module__container___"],
+[class^="ColorPickerPopover.module__container___"],
+[class*=" ColorPickerPopover.module__container___"],
+[class^="StreamSpectatorsPopout.module__card___"],
+[class*=" StreamSpectatorsPopout.module__card___"],
+[class*="Modal.module__surface___"],
+[class*="ContextMenu.module__contextMenu___"] {
+    --background-primary: #090B11 !important;
+    --background-secondary: #090B11 !important;
+    --background-secondary-lighter: #0D0F15 !important;
+    --background-secondary-alt: #0D0F15 !important;
+    --background-tertiary: #050608 !important;
+    --background-header-primary: #090B11 !important;
+    --background-header-secondary: #050608 !important;
+    --background-textarea: #07080C !important;
+}
+/* profile cards & popouts: ARGUS #v2picker frame, solid */
+[class^="PopoverPopout.module__popout___"],
+[class*=" PopoverPopout.module__popout___"],
+[class^="UserProfilePopout.module__profilePopoutCard___"],
+[class*=" UserProfilePopout.module__profilePopoutCard___"],
+[class^="ProfileCardLayout.module__profileCard___"],
+[class*=" ProfileCardLayout.module__profileCard___"],
+[class^="UserAreaPopout.module__container___"],
+[class*=" UserAreaPopout.module__container___"],
+[class^="GuildHeaderPopout.module__container___"],
+[class*=" GuildHeaderPopout.module__container___"],
+[class^="MentionEveryonePopout.module__container___"],
+[class*=" MentionEveryonePopout.module__container___"],
+[class^="ColorPickerPopover.module__container___"],
+[class*=" ColorPickerPopover.module__container___"],
+[class^="StreamSpectatorsPopout.module__card___"],
+[class*=" StreamSpectatorsPopout.module__card___"] {
+    background-color: #090B11 !important;
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 0, 60, 0.15) !important;
+}
+
+/* ============================================================
+   MEMBER COLUMN FLASH — Fluxer animates/re-mounts the member list on
+   presence changes (virtualListAnimating / virtualRowEnter). Each time,
+   the element carrying our tint was swapped for a frame and the column
+   flashed light. The tint now sits on the STABLE slot that holds the
+   list (ChannelIndexPage sidePanelSlot); the list and everything in it
+   paint nothing and don't animate.
+   ============================================================ */
+/* v14: see-through + presence animation = flash, whatever layer holds
+   the tint (Chromium redraws that region without it for a frame).
+   So this ONE column is solid ARGUS panel colour, painted on every
+   layer of it, so no single dropped layer can show through. The rest
+   of the app stays frosted. Want it see-through again (with flash)?
+   Set the colour below back to rgba(8, 10, 16, 0.20). */
+[class*="ChannelIndexPage.module__sidePanelSlot___"],
+[class*="MemberListContainer.module__memberListContainer___"],
+[class*="MemberListContainer.module__memberListScroller___"],
+[class*="ChannelMembers.module__membersList___"],
+[class*="MemberListSkeleton.module__groups___"] {
+    background: transparent !important;
+}
+/* (the side-panel slot is display:contents and paints nothing, so the
+   member-list tint goes on the container itself; rows stay clear) */
+[class*="MemberListContainer.module__memberListContainer___"] {
+    background: rgba(5, 6, 8, 0.16) !important;   /* member list */
+}
+[class*="MemberListContainer.module__memberListContainer___"],
+[class*="MemberListContainer.module__memberListContainer___"] *,
+[class*="ChannelMembers.module__virtualListAnimating___"],
+[class*="ChannelMembers.module__virtualRowEnter___"] {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* ============================================================
+   FLICKER FIX
+   While .virtualListAnimating is on (~230 ms per presence change),
+   Fluxer gives EVERY member row a cover background from the surface
+   tokens, so moving rows hide each other. Over a see-through theme
+   that cover lit the whole column up for a moment. Rows stay clear,
+   always.
+   ============================================================ */
+[class*="ChannelMembers.module__virtualRow___"],
+[class*="ChannelMembers.module__virtualMemberRow___"],
+[class*="ChannelMembers.module__virtualGroupRow___"],
+[class*="ChannelMembers.module__virtualListAnimating___"] [class*="ChannelMembers.module__virtualRow___"] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* ============================================================
+   EMOJI / REACTION PICKER — solid, like every other popout.
+   (It renders outside the popout wrappers that already got solid
+   surfaces, so it was inheriting the see-through tokens.)
+   ============================================================ */
+[class^="EmojiPicker.module__container___"],
+[class*=" EmojiPicker.module__container___"],
+[class^="EmojiPicker.module__bodyWrapper___"],
+[class*=" EmojiPicker.module__bodyWrapper___"],
+[class^="ExpressionPickerPopout.module__container___"],
+[class*=" ExpressionPickerPopout.module__container___"],
+[class^="ExpressionPickerPopout.module__content___"],
+[class*=" ExpressionPickerPopout.module__content___"],
+[class^="ExpressionPickerPopout.module__header___"],
+[class*=" ExpressionPickerPopout.module__header___"],
+[class^="EmojiPickerSearchBar.module__container___"],
+[class*=" EmojiPickerSearchBar.module__container___"] {
+    --background-primary: #090B11 !important;
+    --background-secondary: #090B11 !important;
+    --background-secondary-lighter: #0D0F15 !important;
+    --background-secondary-alt: #0D0F15 !important;
+    --background-tertiary: #050608 !important;
+    --background-textarea: #07080C !important;
+}
+[class^="EmojiPicker.module__container___"],
+[class*=" EmojiPicker.module__container___"],
+[class^="ExpressionPickerPopout.module__container___"],
+[class*=" ExpressionPickerPopout.module__container___"] {
+    background-color: #090B11 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 0, 60, 0.15) !important;
+}
+
+/* ============================================================
+   MESSAGE HOVER BAR (quick reactions, react, reply, forward) —
+   solid ARGUS strip so nothing shows through it
+   ============================================================ */
+[class^="MessageActionBar.module__actionBar___"],
+[class*=" MessageActionBar.module__actionBar___"] {
+    background-color: #090B11 !important;
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-radius: 2px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 10px rgba(255, 0, 60, 0.15) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+[class*="MessageActionBar.module__button___"] {
+    border-radius: 1px !important;
+}
+[class*="MessageActionBar.module__button___"]:hover {
+    background: rgba(255, 0, 60, 0.15) !important;
+    color: #FF003C !important;
+}
+[class*="MessageActionBar.module__danger___"]:hover {
+    background: rgba(255, 42, 109, 0.15) !important;
+    color: #FF2A6D !important;
+}
+
+/* ============================================================
+   SETTINGS = ONE LAYER. The fullscreen settings modal was a framed
+   panel with a second darker box (sidebar + content card) inside it.
+   Now: one solid ARGUS tile (hairline + 3px red rail) and everything
+   inside sits flat on it, split only by a red hairline.
+   ============================================================ */
+[class*="Modal.module__surface___"][class*="Modal.module__fullscreen___"],
+[class*="Modal.module__surface___"]:has([class*="SettingsModalLayout.module__modalRoot___"]) {
+    background-color: #07080C !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+[class*="SettingsModalLayout.module__container___"],
+[class*="SettingsModalLayout.module__modalRoot___"],
+[class*="SettingsModalLayout.module__desktopSidebar___"],
+[class*="SettingsModalLayout.module__desktopSidebarInner___"],
+[class*="SettingsModalLayout.module__sidebarNavWrapper___"],
+[class*="SettingsModalLayout.module__desktopContent___"],
+[class*="SettingsModalLayout.module__desktopContentCard___"],
+[class*="SettingsModalLayout.module__desktopScroll___"],
+[class*="SettingsModalLayout.module__desktopHeader___"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+}
+[class*="SettingsModalLayout.module__desktopContentCard___"] {
+    border: none !important;
+    border-radius: 0 !important;
+}
+[class*="SettingsModalLayout.module__desktopSidebar___"] {
+    border-right: 1px solid rgba(255, 0, 60, 0.22) !important;
+}
+[class*="SettingsModalLayout.module__desktopHeader___"] {
+    border-bottom: 1px solid rgba(255, 0, 60, 0.18) !important;
+}
+
+/* ============================================================
+   SQUARE CORNERS — ARGUS is 1-2px corners, never curves. Fluxer's
+   OutlineFrame draws rounded "corner caps" where panels meet the
+   header (the odd hook top-left of the member list). Kill the caps
+   and square every layout frame.
+   ============================================================ */
+[class*="OutlineFrame.module__cornerCap___"],
+[class*="OutlineFrame.module__cornerCap___"]::before,
+[class*="OutlineFrame.module__cornerCap___"]::after,
+[class*="OutlineFrame.module__frameCornerCap___"]::before,
+[class*="OutlineFrame.module__frameCornerCap___"]::after {
+    display: none !important;
+    content: none !important;
+}
+[class*="OutlineFrame.module__frame___"],
+[class*="OutlineFrame.module__clip___"],
+[class*="OutlineFrame.module__bounds___"],
+[class*="OutlineFrame.module__body___"],
+[class*="OutlineFrame.module__contentWrapper___"],
+[class*="GuildsLayout.module__outlineFrame___"],
+[class*="GuildNavbar.module__guildNavbarContainer___"],
+[class*="MemberListContainer.module__memberListContainer___"],
+[class*="ChannelChatLayout.module__container___"],
+[class*="ChannelHeader.module__headerWrapper___"],
+[class*="GuildHeader.module__headerContainer___"],
+[class*="GuildHeader.module__bannerClip___"],
+[class*="UserArea.module__userAreaContainer___"],
+[class*="UserArea.module__userAreaInnerWrapper___"] {
+    border-radius: 0 !important;
+}
+[class*="OutlineFrame.module__frame___"] {
+    border-color: rgba(255, 0, 60, 0.22) !important;
+}
+[class*="OutlineFrame.module__divider___"] {
+    background: rgba(255, 0, 60, 0.22) !important;
+}
+/* stray big radii on boxes/cards inside the app -> ARGUS 2px */
+[class*="InputWrapper.module__box___"],
+[class*="ChannelEmbed.module__embed___"],
+[class*="UserProfilePopout.module__profilePopoutCard___"],
+[class*="ProfileCardLayout.module__profileCard___"] {
+    border-radius: 2px !important;
+}
+
+/* ============================================================
+   WINDOW FRAME + TITLE BAR — like the ARGUS board edge.
+   Fluxer's own outline frame only drew some sides (red right, nothing
+   left). It's off now; instead ONE even frame runs round the whole
+   window: red hairline all four sides + 3px red rail on the left,
+   drawn on a click-through overlay so nothing can cover a side.
+   ============================================================ */
+[class*="OutlineFrame.module__frame___"] {
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    border: 1px solid rgba(255, 0, 60, 0.35);
+    pointer-events: none;
+    z-index: 2147483646;
+}
+/* title bar strip = ARGUS #v2hdr: dark glass, red hairline under it,
+   red spaced caps for the label. Fluxer draws it in the page as
+   .fluxer-native-titlebar (no CSS module). Today's holiday skin
+   (html.finland-independence) paints a gradient on it: flattened too. */
+.fluxer-native-titlebar,
+html[class] .fluxer-native-titlebar {
+    background: rgba(5, 6, 8, 0.55) !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(255, 0, 60, 0.35) !important;
+    box-shadow: none !important;
+}
+.fluxer-native-titlebar *:not(.fluxer-native-titlebar__control):not(svg):not(svg *),
+.fluxer-native-titlebar::before,
+.fluxer-native-titlebar::after,
+.fluxer-native-titlebar *::before,
+.fluxer-native-titlebar *::after {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+.fluxer-native-titlebar *:not(svg):not(svg *) {
+    color: #FF003C !important;
+    font-family: Consolas, monospace !important;
+    font-size: 11px !important;
+    font-weight: bold !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.45);
+}
+.fluxer-native-titlebar img,
+.fluxer-native-titlebar [class*="icon" i]:not(svg) {
+    filter: grayscale(1) brightness(.8) sepia(1) hue-rotate(-50deg) saturate(6);
+}
+/* window buttons: dim glyphs, red on hover, close goes full red */
+.fluxer-native-titlebar__control {
+    background: transparent !important;
+    color: #8A7A80 !important;
+    border-radius: 0 !important;
+    text-shadow: none !important;
+}
+.fluxer-native-titlebar__control svg { color: inherit !important; fill: currentColor; stroke: currentColor; }
+.fluxer-native-titlebar__control:hover {
+    background: rgba(255, 0, 60, 0.14) !important;
+    color: #FF003C !important;
+}
+.fluxer-native-titlebar__control[data-window-control="close"]:hover {
+    background: #FF003C !important;
+    color: #050608 !important;
+}
+
+
+/* ============================================================
+   v29 — SETTINGS SINGLE LAYER (for real) + STREAMER MODE
+   The "double" was the dimmed app showing round the settings box.
+   With settings open the backdrop now blacks the app out, so the
+   settings box is the only thing on screen. Other modals get a
+   darker dim too.
+   ============================================================ */
+[class*="Modal.module__modalBackdrop___"],
+[class*="Modal.module__backdropCentered___"] {
+    background: rgba(3, 4, 6, 0.72) !important;
+}
+
+
+/* Nagbars (Streaming privacy banner and friends): Fluxer paints them
+   lavender. ARGUS strip instead: dark, red hairline, red caps button. */
+[class*="Nagbar.module__nagbar___"],
+[class*="NagbarContainer.module__container___"],
+[class*="NagbarContent.module__container___"] {
+    background: rgba(5, 6, 8, 0.88) !important;
+    background-image: none !important;
+    color: #F0CDD3 !important;
+}
+[class*="Nagbar.module__nagbar___"] {
+    border-bottom: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 2px solid #FF003C !important;
+    border-radius: 0 !important;
+}
+[class*="NagbarContent.module__message___"],
+[class*="NagbarContent.module__message___"] * {
+    color: #F0CDD3 !important;
+    font-family: Consolas, monospace !important;
+    letter-spacing: 1px;
+}
+[class*="NagbarContent.module__message___"]::before {
+    content: "● ";
+    color: #FF003C;
+    text-shadow: 0 0 6px rgba(255, 0, 60, 0.6);
+}
+[class*="NagbarButton.module__button___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.55) !important;
+    border-radius: 2px !important;
+    color: #FF4C6D !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+[class*="NagbarButton.module__button___"]:hover {
+    background: rgba(255, 0, 60, 0.25) !important;
+    color: #FFFFFF !important;
+}
+[class*="Nagbar.module__dismissButton___"],
+[class*="NagbarContent.module__dismissButton___"],
+[class*="Nagbar.module__dismissIcon___"] {
+    color: #8A7A80 !important;
+    background: transparent !important;
+}
+[class*="Nagbar.module__dismissButton___"]:hover,
+[class*="NagbarContent.module__dismissButton___"]:hover {
+    color: #FF003C !important;
+}
+
+/* Streamer mode privacy screen (shown over hidden content) */
+[class*="StreamerModeGate.module__screen___"] {
+    background: rgba(5, 6, 8, 0.92) !important;
+    background-image: none !important;
+}
+[class*="StreamerModeGate.module__panel___"] {
+    background: #090B11 !important;
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6) !important;
+}
+[class*="StreamerModeGate.module__headline___"] {
+    color: #FF003C !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: Consolas, monospace !important;
+}
+[class*="StreamerModeGate.module__supportingText___"] { color: #8A7A80 !important; }
+[class*="StreamerModeGate.module__privacyMark___"],
+[class*="StreamerModeGate.module__markIcon___"] {
+    color: #FF003C !important;
+    background: rgba(255, 0, 60, 0.10) !important;
+    border-color: rgba(255, 0, 60, 0.45) !important;
+}
+[class*="StreamerModeGate.module__statusPill___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.45) !important;
+    border-radius: 2px !important;
+    color: #FF4C6D !important;
+}
+
+/* ============================================================
+   v30 — DROPDOWNS (FormCombobox: Profile type & co.)
+   Popup was see-through (portal, transparent tokens), the highlighted
+   row filled solid brand red and ate its label, and the trigger showed
+   the value twice (my generic input colour unhid the input text that
+   sits under Fluxer's value overlay).
+   ============================================================ */
+/* always: Fluxer drops this class itself once you type to search */
+[class*="FormCombobox.module__inputWithValueOverlay___"],
+[class*="FormCombobox.module__inputWithValueOverlay___"]:focus {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+}
+[class*="FormCombobox.module__inputWithValueOverlay___"] { caret-color: #FF003C; }
+[class*="FormCombobox.module__inputGroup___"] {
+    background: #07080C !important;
+    border: 1px solid rgba(255, 0, 60, 0.22) !important;
+    border-radius: 2px !important;
+}
+[class*="FormCombobox.module__inputGroupOpen___"] {
+    border-color: rgba(255, 0, 60, 0.55) !important;
+}
+[class*="FormCombobox.module__positioner___"] { z-index: 10000 !important; }
+[class*="FormCombobox.module__popup___"],
+[class*="FormCombobox.module__list___"],
+[class*="FormCombobox.module__listScroller___"],
+[class*="FormCombobox.module__listScrollerContent___"] {
+    background: #090B11 !important;
+    opacity: 1 !important;
+}
+[class*="FormCombobox.module__popup___"] {
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7) !important;
+    overflow: hidden;
+}
+[class*="FormCombobox.module__item___"] {
+    background: transparent !important;
+    color: #F0CDD3 !important;
+    border-left: 2px solid transparent !important;
+    border-radius: 0 !important;
+}
+[class*="FormCombobox.module__item___"] * { color: inherit !important; }
+[class*="FormCombobox.module__itemHighlighted___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border-left-color: rgba(255, 0, 60, 0.6) !important;
+    color: #FFFFFF !important;
+}
+[class*="FormCombobox.module__itemSelected___"] {
+    background: rgba(255, 0, 60, 0.18) !important;
+    border-left-color: #FF003C !important;
+    color: #FF4C6D !important;
+}
+[class*="FormCombobox.module__itemIndicator___"] { color: #FF003C !important; }
+
+/* ============================================================
+   v34 — SETTINGS = ONE FRAMED PANEL at Fluxer's normal size over the
+   dimmed app (not full screen). Inside the panel the layout
+   spans edge to edge, so no centred block / empty gutters = no box in
+   a box. The panel itself keeps the ARGUS frame + red rail.
+   ============================================================ */
+[class*="SettingsModalLayout.module__modalRoot___"],
+[class*="SettingsModalLayout.module__container___"],
+[class*="SettingsModalLayout.module__containerFullscreen___"] {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    justify-content: flex-start !important;
+}
+[class*="SettingsModalLayout.module__desktopSidebar___"] {
+    flex: 0 0 300px !important;
+    width: 300px !important;
+    max-width: 300px !important;
+    justify-content: flex-start !important;
+    background: rgba(5, 6, 8, 0.85) !important;
+}
+[class*="SettingsModalLayout.module__desktopSidebarInner___"] {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+[class*="SettingsModalLayout.module__desktopContent___"] {
+    flex: 1 1 auto !important;
+    max-width: none !important;
+}
+[class*="SettingsModalLayout.module__desktopContentCard___"],
+[class*="SettingsModalLayout.module__desktopScrollInner___"],
+[class*="SettingsModalLayout.module__desktopHeader___"] {
+    max-width: none !important;
+}
+
+[class*="Modal.module__surface___"]:has([class*="SettingsModalLayout.module__modalRoot___"]) {
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-left: 3px solid #FF003C !important;
+    border-radius: 2px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7) !important;
+    overflow: hidden !important;
+}
+
+/* v35 — no blank ghost panel on close. Fluxer drops the settings content
+   first, then animates the empty surface out; with our solid fill + red
+   frame that empty shell stayed visible ~1s. An empty surface (nothing
+   inside it any more) now goes invisible at once. */
+[class*="Modal.module__surface___"]:not(:has(button, input, img, svg, p, span, h1, h2, h3, a, [class*="SettingsModalLayout.module__modalRoot___"])) {
+    visibility: hidden !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* v36 — dropdown ghost, found by DOM probe: opening the dropdown selects the
+   hidden input's text, and the global ::selection colour (white) painted
+   that hidden "Global profile" on top of the real label, 3px off. */
+[class*="FormCombobox.module__inputWithValueOverlay___"]::selection {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background: transparent !important;
+}
+
+/* v38 — the ~1s blank settings panel on close. Probe: the modal leaves the
+   DOM within 100ms, and it lingers without acrylic too. Fluxer runs a
+   React View Transition: the browser keeps a SNAPSHOT of the old page
+   (::view-transition-old, not in the DOM) and cross-fades it. With our
+   see-through window that snapshot of the framed panel hangs about.
+   Make view transitions instant. */
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+}
+::view-transition-old(*) { display: none !important; }
+
+/* v41 — server name strip over a banner: solid bar, the banner art no
+   longer bleeds through behind the "● SERVER NAME" header. */
+[class*="GuildHeader.module__headerContainerBanner___"] [class*="GuildHeader.module__headerGlass___"],
+[class*="GuildHeader.module__headerContainerBanner___"] [class*="GuildHeader.module__headerContent___"] {
+    background: rgba(6, 7, 10, 0.94) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(255, 0, 60, 0.35) !important;
+    opacity: 1 !important;
+}
+[class*="GuildHeader.module__bannerGradient___"] {
+    background: none !important;
+}
+
+/* v42 — tints lightened for the legacy acrylic blur (install with -Light):
+   that blur is heavier and darker than Win11's material, so the old tints
+   (tuned for it) went near-black. Page wash .20/.28 -> .04/.08, chat .34
+   -> .16, sidebar .32 -> .16, rail .42 -> .26, member list .42 -> .24,
+   message cards .72 -> .60. Headers stay .42. */
+
+/* v43 — lighter again: wash .02/.04, chat .10, sidebar .10,
+   rail .18, member list .16, message cards .50. */
+
+/* ============================================================
+   RED-ON-RED FIXES (red-on-red thread). Fluxer paints these with a solid
+   --brand-primary fill and a glyph/label in a colour that is also red
+   (or dark-on-dark-red), so they read as blank red blobs. ARGUS style
+   instead: faint red tint + red hairline + red glyph/label.
+   ============================================================ */
+:root, html, body, .theme-dark, [class*="theme-dark"] {
+    --brand-primary-foreground: #050608 !important;
+}
+/* Home/DM button at the top of the server rail, selected */
+[class*="GuildsLayout.module__fluxerButtonIconSelected___"],
+[class*="GuildsLayout.module__fluxerButtonIcon___"][class*="GuildsLayout.module__guildIconSelected___"] {
+    background: rgba(255, 0, 60, 0.15) !important;
+    color: #FF003C !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.55), 0 0 8px rgba(255, 0, 60, 0.35) !important;
+}
+[class*="GuildsLayout.module__fluxerButtonIcon___"] svg,
+[class*="GuildsLayout.module__fluxerButtonIcon___"] svg * {
+    color: inherit !important;
+    fill: currentColor !important;
+}
+[class*="GuildsLayout.module__fluxerButtonIconSelected___"] svg,
+[class*="GuildsLayout.module__fluxerButtonIconSelected___"] svg * {
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
+/* DM list: Friends (and other special items) icon bubble */
+[class*="DirectMessageList.module__clickableItemIcon___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    color: #FF003C !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.45) !important;
+}
+[class*="DirectMessageList.module__clickableItemIcon___"] svg,
+[class*="DirectMessageList.module__clickableItemIcon___"] svg * {
+    color: #FF003C !important;
+    fill: currentColor !important;
+}
+/* Friends page: "Add Friend" tab (the primary tab) */
+[class*="DMFriendsView.module__primary___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.55) !important;
+    border-radius: 2px !important;
+    color: #FF4C6D !important;
+}
+[class*="DMFriendsView.module__primary___"] * { color: inherit !important; }
+[class*="DMFriendsView.module__primary___"]:hover,
+[class*="DMFriendsView.module__primary___"][class*="DMFriendsView.module__active___"] {
+    background: rgba(255, 0, 60, 0.25) !important;
+    color: #FFFFFF !important;
+}
+/* member / DM user tags (e.g. the blob next to VIRGIL) */
+[class*="MemberListItem.module__userTag___"],
+[class*="DirectMessageList.module__dmItemUserTag___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.45) !important;
+    border-radius: 2px !important;
+    color: #FF4C6D !important;
+}
+[class*="MemberListItem.module__userTag___"] *,
+[class*="DirectMessageList.module__dmItemUserTag___"] * {
+    color: inherit !important;
+    background: transparent !important;
+    fill: currentColor !important;
+}
+
+/* ============================================================
+   v44 — DIVIDERS & FRAMES (release polish)
+   1) external-link modal badge  2) date divider  3) system/join rows
+   4) server rail single indicator. Class names from Fluxer source
+   (fluxerapp/fluxer, *.module.css).
+   ============================================================ */
+
+/* 1) External link warning: the round badge sat on the header hairline.
+   Push it down off the line and make it an ARGUS square tag. */
+[class*="ExternalLinkWarningModal.module__iconContainer___"] {
+    margin-top: 14px !important;
+}
+[class*="ExternalLinkWarningModal.module__iconCircle___"] {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 2px !important;
+    background: rgba(252, 238, 12, 0.06) !important;
+    border: 1px solid rgba(252, 238, 12, 0.45) !important;
+    box-shadow: none !important;
+}
+[class*="ExternalLinkWarningModal.module__warningIcon___"] {
+    color: #FCEE0C !important;
+}
+
+/* 2) Date divider: Fluxer gives the label the surface colour to hide the
+   line behind it; our surfaces are see-through, so the line ran through
+   the date. Solid tag + even 1px hairlines that stop at the tag. */
+[class*="ChannelDivider.module__line___"],
+[class*="ChannelDivider.module__unreadLine___"] {
+    height: 1px !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+[class*="ChannelDivider.module__line___"] {
+    background: rgba(255, 0, 60, 0.35) !important;
+}
+[class*="ChannelDivider.module__unreadLine___"] {
+    background: #FF003C !important;
+}
+[class*="ChannelDivider.module__text___"],
+[class*="ChannelDivider.module__dateWithUnreadText___"] {
+    background: #08090D !important;
+    border: 1px solid rgba(255, 0, 60, 0.35) !important;
+    border-radius: 2px !important;
+    padding: 1px 10px !important;
+    margin: 0 8px !important;
+    line-height: 14px !important;
+    letter-spacing: 1px;
+}
+[class*="ChannelDivider.module__text___"] { color: #8A7A80 !important; }
+[class*="ChannelDivider.module__dateWithUnreadText___"] {
+    color: #FF4C6D !important;
+    border-color: rgba(255, 0, 60, 0.60) !important;
+}
+
+/* 3) System rows (joins, pins, calls): always a full card of their own.
+   Grouping glued them to the row above (margin -4px, no top edge), which
+   read as a cut-off frame. Same box as a normal message, no hug. */
+[data-flx-system="true"][class*="Message.module__message___"]:not([class*="Message.module__messagePreview___"]) {
+    margin: 5px 14px 5px 10px !important;
+    padding-block: 6px !important;
+    border: 1px solid rgba(255, 0, 60, 0.22) !important;
+    border-left: 2px solid rgba(255, 0, 60, 0.35) !important;
+    border-radius: 2px !important;
+    overflow: visible !important;
+}
+[data-flx-system="true"][class*="Message.module__message___"]::before {
+    background: transparent !important;
+}
+
+/* 4) Server rail: the rail's own right hairline ran beside the channel
+   tile's 3px red rail = two bars. The tile rail is the edge now. The
+   selected pill goes square to match. */
+[class*="GuildsLayout.module__guildListScrollerWrapper___"] {
+    border-right: 0 !important;
+}
+[class*="GuildsLayout.module__guildIndicatorBar___"] {
+    border-radius: 0 2px 2px 0 !important;
+    box-shadow: 0 0 4px rgba(255, 0, 60, 0.6) !important;
+}
+/* hover on the rail's Home/DM + Favourites buttons: Fluxer fills them
+   solid brand red on hover too -> same tint + red glyph as selected */
+[class*="GuildsLayout.module__fluxerButton___"]:hover [class*="GuildsLayout.module__fluxerButtonIcon___"],
+[class*="GuildsLayout.module__fluxerButtonIcon___"]:hover,
+[class*="GuildsLayout.module__guildListItem___"]:hover [class*="GuildsLayout.module__fluxerButtonIcon___"] {
+    background: rgba(255, 0, 60, 0.15) !important;
+    color: #FF003C !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.55), 0 0 8px rgba(255, 0, 60, 0.35) !important;
+}
+[class*="GuildsLayout.module__fluxerButton___"]:hover svg,
+[class*="GuildsLayout.module__fluxerButton___"]:hover svg * {
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
+/* bot/app/system user tags everywhere (VIRGIL's blob = ChannelUserTag) */
+[class*="ChannelUserTag.module__tag___"],
+[class*="ChannelUserTag.module__tagSm___"],
+[class*="ChannelUserTag.module__tagLg___"],
+[class*="MemberListStyles.module__tag___"],
+[class*="UserCard.module__tag___"],
+[class*="UserIdentityRow.module__tag___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.55) !important;
+    border-radius: 2px !important;
+    color: #FF4C6D !important;
+}
+[class*="ChannelUserTag.module__tag___"] *,
+[class*="ChannelUserTag.module__tagSm___"] *,
+[class*="ChannelUserTag.module__tagLg___"] *,
+[class*="ChannelUserTag.module__text"],
+[class*="MemberListStyles.module__tag___"] *,
+[class*="UserCard.module__tag___"] *,
+[class*="UserIdentityRow.module__tag___"] * {
+    color: #FF4C6D !important;
+    fill: #FF4C6D !important;
+    background: transparent !important;
+}
+/* Add a Community modal: Create / Join / Import icons were solid red discs */
+[class*="AddGuildModal.module__actionIcon___"] {
+    background: rgba(255, 0, 60, 0.12) !important;
+    border: 1px solid rgba(255, 0, 60, 0.55) !important;
+    color: #FF003C !important;
+}
+[class*="AddGuildModal.module__actionIcon___"] svg,
+[class*="AddGuildModal.module__actionIcon___"] svg * {
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
+[class*="AddGuildModal.module__actionButton___"]:hover [class*="AddGuildModal.module__actionIcon___"] {
+    background: rgba(255, 0, 60, 0.25) !important;
+}
+/* rail action buttons (Discover / + / ?) and create-community button:
+   Fluxer fills them solid brand red on hover/selected, glyph lost */
+[class*="GuildListActionButton.module__button___"]:hover,
+[class*="GuildListActionButton.module__button___"][aria-selected="true"],
+[class*="GuildListActionButton.module__button___"][aria-pressed="true"],
+[class*="GuildListActionButton.module__button___"][class*="elected"],
+[class*="GuildsLayout.module__createGuildButton___"]:hover {
+    background: rgba(255, 0, 60, 0.15) !important;
+    color: #FF003C !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.55), 0 0 8px rgba(255, 0, 60, 0.35) !important;
+}
+[class*="GuildListActionButton.module__button___"]:hover svg,
+[class*="GuildListActionButton.module__button___"]:hover svg *,
+[class*="GuildsLayout.module__createGuildButton___"]:hover svg,
+[class*="GuildsLayout.module__createGuildButton___"]:hover svg * {
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
+[class*="GuildListActionButton.module__button___"]:hover *:not(svg):not(svg *),
+[class*="GuildsLayout.module__createGuildButton___"]:hover *:not(svg):not(svg *) {
+    background: transparent !important;
+}
+/* selected (active route) rail buttons with no image, e.g. Explore
+   communities: Fluxer fills the icon box solid brand red */
+[class*="GuildListActionButton.module__button___"][aria-current],
+[class*="GuildListActionButton.module__button___"]:has([class*="Selected___"]) {
+    background: rgba(255, 0, 60, 0.15) !important;
+    color: #FF003C !important;
+    border-radius: 2px !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.55), 0 0 8px rgba(255, 0, 60, 0.35) !important;
+}
+[class*="GuildListActionButton.module__button___"][aria-current] svg,
+[class*="GuildListActionButton.module__button___"][aria-current] svg * {
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
+[class*="GuildListActionButton.module__button___"][aria-current] *:not(svg):not(svg *),
+[class*="GuildListActionButton.module__button___"]:has([class*="Selected___"]) *:not(svg):not(svg *) {
+    background: transparent !important;
+}
+/* Explore communities (data-flx app.sidebar-nav.discovery-button.*):
+   its icon box goes solid brand red on its own page. Same ARGUS tint. */
+[data-flx^="app.sidebar-nav.discovery-button.div"][class*="Selected___"] {
+    background: rgba(255, 0, 60, 0.18) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.55), 0 0 8px rgba(255, 0, 60, 0.35) !important;
+}
+[data-flx^="app.sidebar-nav.discovery-button.button"]:hover [data-flx^="app.sidebar-nav.discovery-button.div"],
+[data-flx^="app.sidebar-nav.discovery-button.button"][aria-current] [data-flx^="app.sidebar-nav.discovery-button.div"],
+[data-flx^="app.sidebar-nav.discovery-button.button"][aria-selected="true"] [data-flx^="app.sidebar-nav.discovery-button.div"] {
+    background: rgba(255, 0, 60, 0.18) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 60, 0.55), 0 0 8px rgba(255, 0, 60, 0.35) !important;
+}
+[data-flx^="app.sidebar-nav.discovery-button.button"]:hover svg,
+[data-flx^="app.sidebar-nav.discovery-button.button"]:hover svg *,
+[data-flx^="app.sidebar-nav.discovery-button.div"][class*="Selected___"] svg,
+[data-flx^="app.sidebar-nav.discovery-button.div"][class*="Selected___"] svg * {
+    color: #FF003C !important;
+    fill: #FF003C !important;
+}
